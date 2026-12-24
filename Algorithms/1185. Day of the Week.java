@@ -6,9 +6,9 @@ public class Solution {
 
         int sum = 4;
         for (int i = 1971; i < year; i++) sum += isLeapYear(i) ? 366 : 365;
-        for (int i = 1; i < month; i++) sum += i == 2 && isLeapYear(year) ? days[i - 1] + 1 : days[i - 1];
+        for (int m = 1; m < month; m++) sum += days[m - 1];
 
-        return names[(sum + day) % 7];
+        return names[((month > 2 && isLeapYear(year) ? sum + 1 : sum) + day) % 7];
     }
 
     private boolean isLeapYear(int y) {
